@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Grade Portal — Modern Design</title>
+<style>
+:root{
+  --accent:#2563eb; --bg:#f9fafb; --card:#fff; --muted:#6b7280; --radius:12px;
+}
+*{box-sizing:border-box;font-family:Inter,Segoe UI,Arial,sans-serif;margin:0;padding:0;}
+body{background:var(--bg); color:#111827;}
+button{cursor:pointer; border:none;}
+a{text-decoration:none;color:var(--accent);}
+h2,h3{margin-bottom:12px;}
+
+/* --- LOGIN PAGE --- */
+.login-page{display:flex;min-height:100vh;}
+.login-left{
+    flex:1;
+    background:url('your-school-image.jpg') center/cover no-repeat;
+    position: relative;
+}
+.login-left::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.3); /* overlay */
+}
+.login-right{flex:1;display:flex;align-items:center;justify-content:center;padding:40px;}
+.login-box{
+    background:var(--card);
+    padding:40px;
+    width:100%;
+    max-width:400px;
+    border-radius:var(--radius);
+    box-shadow:0 8px 30px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 1;
+}
+.login-box h2{text-align:center;margin-bottom:20px;}
+
+/* Logo/avatar inside form */
+.login-logo {
+    display:flex;
+    justify-content:center;
+    margin-bottom:20px;
+}
+.login-logo img {
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid var(--accent);
+}
+
+.login-box label{display:block;margin-bottom:6px;font-size:14px;font-weight:600;}
+.login-box input,.login-box select{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;margin-bottom:16px;}
+.login-box button{width:100%;padding:10px;background:var(--accent);color:#fff;font-weight:600;border-radius:8px;}
+.login-options{text-align:center;margin-top:12px;font-size:14px;}
+.login-options a{color:var(--muted);}
+
+/* --- DASHBOARD --- */
+.app{display:flex;min-height:100vh;}
+.sidebar{width:240px;background:#0f172a;color:#fff;display:flex;flex-direction:column;padding:20px;}
+.sidebar h3{margin-bottom:20px;}
+.nav a{display:block;color:#e5e7eb;padding:10px;border-radius:8px;margin-bottom:8px;}
+.nav a.active,.nav a:hover{background:rgba(255,255,255,0.1);}
+.content{flex:1;padding:24px;}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+.card{background:var(--card);padding:16px;border-radius:var(--radius);box-shadow:0 3px 12px rgba(0,0,0,0.05);margin-bottom:20px;}
+.grid{display:grid;gap:16px;}
+.grid.cols-2{grid-template-columns:repeat(2,1fr);}
+.btn{padding:8px 12px;border-radius:8px;}
+.btn.primary{background:var(--accent);color:white;}
+table{width:100%;border-collapse:collapse;}
+th,td{border-bottom:1px solid #e5e7eb;padding:10px;text-align:left;}
+th{background:#f3f4f6;}
+.small{font-size:13px;color:var(--muted);}
+
+/* Responsive */
+@media (max-width:768px){
+    .login-page{flex-direction:column;}
+    .login-left{height:200px;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="login-page">
+  <div class="login-left"></div>
+  <div class="login-right">
+    <div class="login-box">
+      <div class="login-logo">
+        <img src="your-logo.jpg" alt="Logo">
+      </div>
+      <h2>Student Grade Portal</h2>
+      <label for="username">Username / ID</label>
+      <input type="text" id="username" placeholder="Enter your ID" />
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter your password" />
+      <label for="role">Login as</label>
+      <select id="role">
+        <option value="student">Student</option>
+        <option value="registrar">Registrar</option>
+      </select>
+      <button id="loginBtn">Login</button>
+      <div class="login-options">
+        <a href="#">Forgot Password?</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STUDENT DASHBOARD -->
+<div id="studentDashboard" class="app" style="display:none;">
+  <aside class="sidebar">
+    <h3>Student Portal</h3>
+    <nav class="nav">
+      <a href="#" class="active" data-tab="student-home">🏠 Dashboard</a>
+      <a href="#" data-tab="student-profile">👤 Profile</a>
+      <a href="#" data-tab="student-grades">📄 View Grades</a>
+      <a href="#" id="logoutBtn">🚪 Logout</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <!-- Dashboard Home -->
+    <div id="student-home" class="tab">
+      <div class="header">
+        <h2>Welcome, <span id="studentName">Rechelle Flores</span></h2>
+      </div>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Profile Summary</h3>
+          <p><strong>ID:</strong> 20251234</p>
+          <p><strong>Course:</strong> BSIT</p>
+          <p><strong>Year:</strong> 3rd Year</p>
+        </div>
+        <div class="card">
+          <h3>Quick Links</h3>
+          <button class="btn primary" onclick="showTab('student-grades')">View Grades</button>
+          <button class="btn primary" style="margin-left:8px" onclick="showTab('student-profile')">View Profile</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div id="student-profile" class="tab" style="display:none;">
+      <h2>Student Profile</h2>
+      <div class="card">
+        <p><strong>Full Name:</strong> Rechelle Flores</p>
+        <p><strong>ID:</strong> 20251234</p>
+        <p><strong>Course:</strong> BSIT</p>
+        <p><strong>Year Level:</strong> 3rd Year</p>
+        <p><strong>Contact Info:</strong> rechelle.flores@school.edu</p>
+        <small class="small">Editable only by the registrar.</small>
+      </div>
+    </div>
+
+    <!-- Grade Viewer -->
+    <div id="student-grades" class="tab" style="display:none;">
+      <h2>Grade Viewer</h2>
+      <div class="card">
+        <table>
+          <thead>
+            <tr><th>Course</th><th>Midterm</th><th>Final</th><th>Remarks</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>CS101 - Intro to Computing</td><td>1.75</td><td>1.50</td><td>Passed</td></tr>
+            <tr><td>MATH101 - College Algebra</td><td>2.00</td><td>1.75</td><td>Passed</td></tr>
+            <tr><td>ENG101 - Communication Skills</td><td>1.50</td><td>1.25</td><td>Passed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// Login simulation
+const loginBtn = document.getElementById('loginBtn');
+loginBtn.addEventListener('click', ()=>{
+  const role = document.getElementById('role').value;
+  if(role === 'student'){
+    document.getElementById('loginPage').style.display='none';
+    document.getElementById('studentDashboard').style.display='flex';
+  } else {
+    alert('Redirecting to Registrar Dashboard...');
+    window.location.href = 'registrar-dashboard.html';
+  }
+});
+
+// Logout
+document.getElementById('logoutBtn').addEventListener('click', ()=>{
+  if(confirm('Are you sure you want to logout?')){
+    document.getElementById('studentDashboard').style.display='none';
+    document.getElementById('loginPage').style.display='flex';
+  }
+});
+
+// Tab navigation
+const links = document.querySelectorAll('.nav a[data-tab]');
+const tabs = document.querySelectorAll('.tab');
+function showTab(id){
+  tabs.forEach(t=>t.style.display = t.id===id?'block':'none');
+  links.forEach(l=>l.classList.toggle('active', l.dataset.tab===id));
+}
+links.forEach(link=>{
+  link.addEventListener('click', e=>{
+    e.preventDefault();
+    showTab(link.dataset.tab);
+  });
+});
+</script>
+</body>
+</html>

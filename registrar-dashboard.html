@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registrar Dashboard — Student Grade Portal</title>
+  <style>
+    :root{--bg:#f5f7fb;--card:#ffffff;--muted:#6b7280;--accent:#2563eb;--danger:#ef4444;--glass:rgba(255,255,255,0.6)}
+    *{box-sizing:border-box}
+    body{font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial; margin:0; background:var(--bg); color:#111827}
+    .app{display:flex; min-height:100vh}
+    /* sidebar */
+    .sidebar{width:260px; background:linear-gradient(180deg,#0f172a 0%, #0b1220 100%); color:#fff; padding:24px 18px; display:flex; flex-direction:column; gap:18px}
+    .brand{display:flex; gap:12px; align-items:center}
+    .brand .logo{width:44px;height:44px;background:linear-gradient(90deg,#60a5fa,#7c3aed); border-radius:10px; display:grid; place-items:center; font-weight:700}
+    .nav{display:flex; flex-direction:column; gap:8px}
+    .nav a{color:rgba(255,255,255,0.9); text-decoration:none; padding:10px 12px; border-radius:8px; display:flex; gap:10px; align-items:center}
+    .nav a.active, .nav a:hover{background:rgba(255,255,255,0.06)}
+    .content{flex:1; padding:28px}
+    header{display:flex; justify-content:space-between; align-items:center; gap:12px}
+    .search{flex:1; margin-left:20px}
+    .card{background:var(--card); border-radius:12px; padding:16px; box-shadow:0 4px 14px rgba(12,18,26,0.06)}
+    .grid{display:grid; gap:16px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    .flex{display:flex; gap:12px; align-items:center}
+    .btn{padding:8px 12px; border-radius:8px; border:0; cursor:pointer}
+    .btn.primary{background:var(--accent); color:white}
+    .btn.ghost{background:transparent; border:1px solid #e6e9ef}
+    .table{width:100%; border-collapse:collapse}
+    .table th, .table td{padding:10px 12px; text-align:left; border-bottom:1px solid #eef2f6}
+    .muted{color:var(--muted)}
+    .kpi{display:flex; justify-content:space-between; align-items:center}
+    /* responsive */
+    @media (max-width:900px){.sidebar{display:none}.content{padding:16px}}
+    /* simple modal */
+    .modal-backdrop{position:fixed; inset:0; background:rgba(2,6,23,0.5); display:none; align-items:center; justify-content:center}
+    .modal{width:720px; max-width:94%; background:var(--card); border-radius:12px; padding:18px}
+    .row{display:flex; gap:12px}
+    .col{flex:1}
+    input, select, textarea{width:100%; padding:10px; border-radius:8px; border:1px solid #e7ecf6; background:#fff}
+    .actions{display:flex; justify-content:flex-end; gap:8px; margin-top:12px}
+
+    /* small utilities */
+    .small{font-size:13px}
+    .pill{padding:6px 8px; border-radius:999px; font-weight:600}
+    .status-active{background:rgba(34,197,94,0.12); color:#166534}
+    .status-inactive{background:rgba(234,88,12,0.08); color:#92400e}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">SG</div>
+      <div>
+        <div style="font-weight:700">Student Grade Portal</div>
+        <div class="small muted">Registrar Dashboard</div>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#dashboard" class="active" data-tab="dashboard">🏠 Dashboard</a>
+      <a href="#courses" data-tab="courses">📚 Manage Courses</a>
+      <a href="#accounts" data-tab="accounts">👥 Manage Accounts</a>
+      <a href="#grades" data-tab="grades">✏️ Encode / Edit Grades</a>
+      <a href="#reports" data-tab="reports">📈 Reports</a>
+      <a href="#" id="logoutBtn">🚪 Logout</a>
+    </nav>
+
+    <div style="margin-top:auto">
+      <div class="card small" style="background:transparent; box-shadow:none; color:rgba(255,255,255,0.8)">
+        <div style="font-weight:700">Registrar</div>
+        <div class="small">rechelle.flores@school.edu</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header>
+      <div style="display:flex; align-items:center; gap:12px">
+        <h1 style="margin:0; font-size:20px">Registrar Dashboard</h1>
+        <div class="muted small">Overview of school operations</div>
+      </div>
+      <div class="flex">
+        <button class="btn ghost" id="helpBtn">Help</button>
+        <button class="btn primary" id="newQuickBtn">New Student</button>
+      </div>
+    </header>
+
+    <section id="dashboard" class="tab card" style="margin-top:18px">
+      <div class="grid cols-3">
+        <div class="card small">
+          <div class="kpi">
+            <div>
+              <div class="muted small">Total Students</div>
+              <div style="font-size:22px; font-weight:700">1,248</div>
+            </div>
+            <div class="pill status-active">Active</div>
+          </div>
+        </div>
+        <div class="card small">
+          <div class="kpi">
+            <div>
+              <div class="muted small">Courses</div>
+              <div style="font-size:22px; font-weight:700">42</div>
+            </div>
+            <div class="pill status-active">Updated</div>
+          </div>
+        </div>
+        <div class="card small">
+          <div class="kpi">
+            <div>
+              <div class="muted small">Pending Grades</div>
+              <div style="font-size:22px; font-weight:700">96</div>
+            </div>
+            <div class="pill status-inactive">Review</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:18px" class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center">
+          <strong>Recent Activities</strong>
+          <div class="small muted">Last 30 days</div>
+        </div>
+        <table class="table" style="margin-top:12px">
+          <thead><tr><th>Time</th><th>Action</th><th>By</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr><td class="small muted">Oct 18, 2025</td><td>Added Student</td><td>Registrar A</td><td>Maria Dela Cruz (BSIT)</td></tr>
+            <tr><td class="small muted">Oct 16, 2025</td><td>Course Edited</td><td>Registrar B</td><td>CS101 — Introduction to Computing</td></tr>
+            <tr><td class="small muted">Oct 15, 2025</td><td>Grades Encoded</td><td>Prof. Santos</td><td>BSIT - Midterm</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Courses -->
+    <section id="courses" class="tab" style="display:none; margin-top:18px">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px">
+        <h2 style="margin:0">Course Management</h2>
+        <div class="flex">
+          <input placeholder="Search courses..." style="padding:8px 10px; border-radius:8px; border:1px solid #e6e9ef">
+          <button class="btn primary" id="addCourseBtn">Add Course</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <table class="table" id="coursesTable">
+          <thead><tr><th>Course Code</th><th>Course Title</th><th>Units</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr data-id="C101"><td>CS101</td><td>Introduction to Computing</td><td>3</td><td><button class="btn ghost edit-course">Edit</button> <button class="btn" style="background:var(--danger); color:#fff" data-action="delete-course">Delete</button></td></tr>
+            <tr data-id="C102"><td>MATH101</td><td>College Algebra</td><td>3</td><td><button class="btn ghost edit-course">Edit</button> <button class="btn" style="background:var(--danger); color:#fff" data-action="delete-course">Delete</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Accounts -->
+    <section id="accounts" class="tab" style="display:none; margin-top:18px">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px">
+        <h2 style="margin:0">Account Management</h2>
+        <div class="flex">
+          <input placeholder="Search accounts..." style="padding:8px 10px; border-radius:8px; border:1px solid #e6e9ef">
+          <button class="btn primary" id="addAccountBtn">Add Account</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <table class="table" id="accountsTable">
+          <thead><tr><th>Full Name</th><th>ID</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td>Juan Dela Cruz</td><td>202500112</td><td>Student</td><td><span class="pill status-active">Active</span></td><td><button class="btn ghost edit-account">Edit</button> <button class="btn" style="background:var(--danger); color:#fff" data-action="deactivate-account">Delete</button></td></tr>
+            <tr><td>Registrar A</td><td>REG001</td><td>Registrar</td><td><span class="pill status-active">Active</span></td><td><button class="btn ghost edit-account">Edit</button> <button class="btn" style="background:var(--danger); color:#fff" data-action="deactivate-account">Delete</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Grades -->
+    <section id="grades" class="tab" style="display:none; margin-top:18px">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px">
+        <h2 style="margin:0">Encode & Edit Grades</h2>
+        <div class="flex">
+          <select id="gradeTerm"><option>Prelim</option><option>Midterm</option><option>Final</option></select>
+          <button class="btn primary" id="encodeGradesBtn">Encode Grades</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <table class="table" id="gradesTable">
+          <thead><tr><th>Student</th><th>ID</th><th>Course</th><th>Term</th><th>Grade</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td>Maria Dela Cruz</td><td>202512345</td><td>CS101</td><td>Midterm</td><td>1.75</td><td><button class="btn ghost edit-grade">Edit</button></td></tr>
+            <tr><td>Carlos Reyes</td><td>202509876</td><td>MATH101</td><td>Prelim</td><td>2.25</td><td><button class="btn ghost edit-grade">Edit</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Reports -->
+    <section id="reports" class="tab" style="display:none; margin-top:18px">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px">
+        <h2 style="margin:0">Reports Overview</h2>
+        <div class="flex">
+          <select id="reportType"><option>Grades Summary</option><option>Courses Summary</option><option>Students by Course</option></select>
+          <button class="btn primary" id="exportBtn">Export</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center">
+          <strong>Grades Summary (Sample)</strong>
+          <div class="small muted">Updated Oct 18, 2025</div>
+        </div>
+        <table class="table" style="margin-top:12px">
+          <thead><tr><th>Course</th><th>Avg Grade</th><th>Pass Rate</th></tr></thead>
+          <tbody>
+            <tr><td>CS101</td><td>1.92</td><td>87%</td></tr>
+            <tr><td>MATH101</td><td>2.14</td><td>81%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Modal backdrop -->
+<div id="modal" class="modal-backdrop">
+  <div class="modal card" role="dialog" aria-modal="true">
+    <div id="modalTitle" style="font-weight:700; margin-bottom:8px">Modal</div>
+    <div id="modalBody">
+      <!-- dynamic -->
+    </div>
+    <div class="actions">
+      <button class="btn ghost" id="cancelModal">Cancel</button>
+      <button class="btn primary" id="saveModal">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Simple tab routing for single page feel
+  const tabs = document.querySelectorAll('.nav a');
+  const sections = document.querySelectorAll('.tab');
+  function showTab(name){
+    sections.forEach(s=>{ s.style.display = s.id===name? 'block':'none'});
+    tabs.forEach(t=> t.classList.toggle('active', t.dataset.tab===name));
+  }
+  tabs.forEach(t=> t.addEventListener('click', e=>{ e.preventDefault(); showTab(t.dataset.tab); }));
+  // default
+  showTab('dashboard');
+
+  // Modal helpers
+  const modal = document.getElementById('modal');
+  const modalBody = document.getElementById('modalBody');
+  const modalTitle = document.getElementById('modalTitle');
+  const saveModal = document.getElementById('saveModal');
+  const cancelModal = document.getElementById('cancelModal');
+
+  function openModal(title, bodyHtml, onSave){
+    modalTitle.textContent = title;
+    modalBody.innerHTML = bodyHtml;
+    modal.style.display = 'flex';
+    saveModal.onclick = ()=>{ if(onSave) onSave(); closeModal(); };
+  }
+  function closeModal(){ modal.style.display='none'; modalBody.innerHTML=''; }
+  cancelModal.onclick = closeModal;
+
+  // Add Course
+  document.getElementById('addCourseBtn').addEventListener('click', ()=>{
+    openModal('Add Course', `
+      <div class="row">
+        <div class="col"><label>Course Code</label><input id="c_code"></div>
+        <div class="col"><label>Course Title</label><input id="c_title"></div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <div class="col"><label>Units</label><input id="c_units" type="number"></div>
+        <div class="col"><label>Remarks</label><input id="c_remarks"></div>
+      </div>
+    `, ()=>{
+      const code = document.getElementById('c_code').value.trim();
+      const title = document.getElementById('c_title').value.trim();
+      const units = document.getElementById('c_units').value.trim();
+      if(!code || !title){ alert('Please provide code and title'); return; }
+      const tbody = document.querySelector('#coursesTable tbody');
+      const tr = document.createElement('tr'); tr.innerHTML = `<td>${code}</td><td>${title}</td><td>${units||3}</td><td><button class="btn ghost edit-course">Edit</button> <button class="btn" style="background:var(--danger); color:#fff">Delete</button></td>`;
+      tbody.appendChild(tr);
+    });
+    // Logout
+document.getElementById('logoutBtn').addEventListener('click', ()=>{
+  if(confirm('Are you sure you want to logout?')){
+    document.getElementById('studentDashboard').style.display='none';
+    document.getElementById('loginPage').style.display='flex';
+  }
+});
+  });
+
+  // Add Account (Student/Register)
+  document.getElementById('addAccountBtn').addEventListener('click', ()=>{
+    openModal('Add Account', `
+      <div class="row">
+        <div class="col"><label>Full Name</label><input id="a_name"></div>
+        <div class="col"><label>ID</label><input id="a_id"></div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <div class="col"><label>Role</label><select id="a_role"><option>Student</option><option>Registrar</option><option>Faculty</option></select></div>
+        <div class="col"><label>Status</label><select id="a_status"><option>Active</option><option>Inactive</option></select></div>
+      </div>
+    `, ()=>{
+      const name = document.getElementById('a_name').value.trim();
+      const id = document.getElementById('a_id').value.trim();
+      const role = document.getElementById('a_role').value;
+      const status = document.getElementById('a_status').value;
+      if(!name || !id){ alert('Please fill name and id'); return; }
+      const tbody = document.querySelector('#accountsTable tbody');
+      const tr = document.createElement('tr'); tr.innerHTML = `<td>${name}</td><td>${id}</td><td>${role}</td><td><span class="pill ${status==='Active'?'status-active':'status-inactive'}">${status}</span></td><td><button class="btn ghost edit-account">Edit</button> <button class="btn" style="background:var(--danger); color:#fff">Delete</button></td>`;
+      tbody.appendChild(tr);
+    });
+  });
+
+  // Quick New Student button
+  document.getElementById('newQuickBtn').addEventListener('click', ()=> document.getElementById('addAccountBtn').click());
+
+  // Basic edit delegation
+  document.body.addEventListener('click', (e)=>{
+    if(e.target.classList.contains('edit-course')){
+      const row = e.target.closest('tr');
+      const code = row.children[0].textContent;
+      const title = row.children[1].textContent;
+      const units = row.children[2].textContent;
+      openModal('Edit Course', `
+        <div class="row">
+          <div class="col"><label>Course Code</label><input id="c_code_edit" value="${code}"></div>
+          <div class="col"><label>Course Title</label><input id="c_title_edit" value="${title}"></div>
+        </div>
+        <div style="margin-top:8px"><label>Units</label><input id="c_units_edit" value="${units}"></div>
+      `, ()=>{
+        row.children[0].textContent = document.getElementById('c_code_edit').value;
+        row.children[1].textContent = document.getElementById('c_title_edit').value;
+        row.children[2].textContent = document.getElementById('c_units_edit').value;
+      });
+    }
+
+    if(e.target.classList.contains('edit-account')){
+      const row = e.target.closest('tr');
+      const name = row.children[0].textContent;
+      const id = row.children[1].textContent;
+      const role = row.children[2].textContent;
+      openModal('Edit Account', `
+        <div class="row">
+          <div class="col"><label>Full Name</label><input id="a_name_edit" value="${name}"></div>
+          <div class="col"><label>ID</label><input id="a_id_edit" value="${id}"></div>
+        </div>
+        <div style="margin-top:8px"><label>Role</label><input id="a_role_edit" value="${role}"></div>
+      `, ()=>{
+        row.children[0].textContent = document.getElementById('a_name_edit').value;
+        row.children[1].textContent = document.getElementById('a_id_edit').value;
+        row.children[2].textContent = document.getElementById('a_role_edit').value;
+      });
+    }
+
+    if(e.target.classList.contains('edit-grade')){
+      const row = e.target.closest('tr');
+      const student = row.children[0].textContent;
+      const id = row.children[1].textContent;
+      const course = row.children[2].textContent;
+      const term = row.children[3].textContent;
+      const grade = row.children[4].textContent;
+      openModal('Edit Grade', `
+        <div><label>Student</label><div class="small muted">${student} — ${id}</div></div>
+        <div class="row" style="margin-top:8px"><div class="col"><label>Course</label><input id="g_course" value="${course}"></div><div class="col"><label>Term</label><input id="g_term" value="${term}"></div></div>
+        <div style="margin-top:8px"><label>Grade</label><input id="g_grade" value="${grade}"></div>
+      `, ()=>{ row.children[4].textContent = document.getElementById('g_grade').value; });
+    }
+
+    // delete actions
+    if(e.target.dataset.action==='delete-course'){
+      if(confirm('Delete this course?')){ e.target.closest('tr').remove(); }
+    }
+    if(e.target.dataset.action==='deactivate-account'){
+      if(confirm('Delete/deactivate this account?')){ e.target.closest('tr').remove(); }
+    }
+
+  });
+
+  // Export sample (just triggers CSV download)
+  document.getElementById('exportBtn').addEventListener('click', ()=>{
+    const rows = [['Course','Avg Grade','Pass Rate'], ['CS101','1.92','87%'], ['MATH101','2.14','81%']];
+    const csv = rows.map(r=>r.join(',')).join('\n');
+    const blob = new Blob([csv], {type:'text/csv'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href=url; a.download='grades_summary.csv'; a.click(); URL.revokeObjectURL(url);
+  });
+
+</script>
+</body>
+</html>
